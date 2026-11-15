@@ -1,5 +1,6 @@
 ﻿import numpy as np
 import dezero
+from dezero import utils
 from dezero.core import Function, Variable, as_variable, as_array
 
 # =============================================================================
@@ -44,4 +45,21 @@ class Tanh(Function):
 
 def tanh(x):
     return Tanh()(x)
+        
 
+class MatMul(Function):
+    def forward(self, x, W):
+        y = x.dot(W)
+        return y
+
+    def badkward(self, gy):
+        x, W = self.inputs
+        gx = gy.dot(W.T)
+        gW = x.T.dot(gy)
+        return gx, gW
+
+def matmul(x, W):
+    return MatMul()(x, W)
+
+
+    
