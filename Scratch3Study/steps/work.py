@@ -26,6 +26,7 @@ from dezero import Variable
 from dezero.utils import _dot_var
 from dezero.utils import _dot_func
 from dezero.utils import plot_dot_graph
+import dezero.functions as F
 
 """ 
 x = Variable(np.random.randn(2,3))
@@ -58,7 +59,7 @@ print(txt) """
 # plot_dot_graph(z, verbose=True, to_file='goldstein.png')
 
 
-from pathlib import Path
+""" from pathlib import Path
 import subprocess
 
 repo = "/Users/haramototakeshi/FromScratch/FromScratchStudy_filter_work"
@@ -97,4 +98,10 @@ output.write_text(
     encoding="utf-8"
 )
 
-print(f"Created {output}: {len(mapping)} entries")
+print(f"Created {output}: {len(mapping)} entries") """
+
+x = Variable(np.array([[1.0, 2.0, 3.0],[4.0,5.0,6.0]]))
+c = Variable(np.array([[10.0, 20.0, 30.0], [40.0, 50.0, 60.0]]))
+t = x + c
+y = F.sum(t)
+print(y)
