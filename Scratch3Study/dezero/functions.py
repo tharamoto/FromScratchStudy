@@ -65,9 +65,10 @@ def matmul(x, W):
 class Sum(Function):
     def __init__(self, axis=None, keepdims=False):
         self.axis = axis
-        self.keepdisms = keepdims
+        self.keepdims = keepdims
 
     def forward(self, x):
+        self.x_shape = x.shape
         y = x.sum(axis=self.axis, keepdims=self.keepdims)
         return y
 
