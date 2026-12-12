@@ -105,3 +105,9 @@ c = Variable(np.array([[10.0, 20.0, 30.0], [40.0, 50.0, 60.0]]))
 t = x + c
 y = F.sum(t)
 print(y)
+
+y.backward(retain_grad=True)
+print(y.grad)
+print(t.grad)
+print(x.grad)
+print(c.grad)

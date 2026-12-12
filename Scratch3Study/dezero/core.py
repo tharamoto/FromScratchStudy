@@ -1,7 +1,7 @@
 ﻿import weakref
 import numpy as np
 import contextlib
-
+import dezero
 
 # =============================================================================
 # Config
@@ -115,6 +115,11 @@ class Variable:
             if not retain_grad:
                 for y in f.outputs: # 出力の微分を削除
                     y().grad = None # yは弱参照なので()をつけて実体を取り出す
+
+    def reshape(self, *shape):
+        if len(shape) == 1 and isinstance(shape[0], (tuple, list)):
+            shape = shape[0]
+        return dezero.functions.reshape(self, shape)
                      
 def as_variable(obj):
     if isinstance(obj, Variable):
